@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Letter Message</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+  }
+
+  #bgImage {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+  }
+
+  /* Center content */
+  .container {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+
+  #letterIcon {
+    font-size: 60px;
+    cursor: pointer;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  #letterIcon.hide {
+    opacity: 0;
+    transform: scale(0.5);
+    pointer-events: none;
+  }
+
+  #messageBox {
+    display: none;
+    margin-top: 20px;
+    padding: 20px 30px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 12px;
+    font-size: 18px;
+    max-width: 300px;
+    text-align: justify;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    animation: fadeIn 0.6s ease;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- 👉 CHANGE IMAGE HERE -->
+<img id="bgImage" src="pic1.jpg">
+
+<div class="container">
+  <div id="letterIcon">✉️</div>
+
+  <div id="messageBox">
+    <p>Hai Piaa I know this past couple of days I've been having....a jealousy problem and my anxious attachment is at its peak... I don't want to have it nor want to express it but there.. I didn't noticed na nailabas ko na siya tapus naibigay ko po sayo siya in a bad way..... I'm sorry I couldn't control my emotions properly I'm sorry I've failed you I'm sorry that I couldn't keep my promise to you.. I know you you don't like jealous guys...na nagpaparamdam and nirerestrict ka.. Forgive me po for everything. If you don't want to talk to me that's all right I know I've hurted you in someway or another and I'll treat it as a punishment on myself.., I'm really sorry for what I have done luv I'm sorry. I'll be here lang waiting, while you find your peace. Be free joyful bebi oki?  I'll be fine if you are happy to the things you like to do. I don't want our relationship to end, I can't bear the pain na mawawala ka sa buhay ko., Please.. I'm sorry again for every mistake I have done to you Pia.... I love you.</p>
+  </div>
+</div>
+
+<script>
+  const letter = document.getElementById("letterIcon");
+  const messageBox = document.getElementById("messageBox");
+
+  letter.addEventListener("click", () => {
+    letter.classList.add("hide");   // disappears
+    messageBox.style.display = "block"; // show message
+  });
+</script>
+
+</body>
+</html>
